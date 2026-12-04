@@ -11,13 +11,10 @@ import (
 func main() {
 	client := airbox.NewClient(os.Getenv("AIRBOX_API_KEY"))
 
-	data, err := client.Messages.Send(context.Background(), &airbox.SendMessageParams{
+	data, err := client.Messages.SendText(context.Background(), airbox.SendTextParams{
 		To:      "+77011234567",
+		Body:    "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.",
 		Channel: "whatsapp",
-		Type:    "text",
-		Text:    &airbox.Text{
-			Body: "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.",
-		},
 	}, airbox.WithIdempotencyKey("order-1042"))
 	if err != nil {
 		panic(err)
