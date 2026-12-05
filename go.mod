@@ -2,4 +2,4 @@ module github.com/airboxhq/airbox-go-example
 
 go 1.21
 
-require github.com/airboxhq/airbox-go v0.2.0
+require github.com/airboxhq/airbox-go v0.3.1
